@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CyberWatch: check passwords against known breaches, look up software vulnerabilities, and track your security habits.">
+  <title>CyberWatch | Personal Security Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/shield.svg" alt="" width="32" height="32">
+        <span>CyberWatch</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>Check Passwords &amp; Track Software Vulnerabilities</h1>
+      <p>Secure your digital life. Free public APIs. No account needed.</p>
+
+      <div class="card progress-card">
+        <h2>Checklist Progress</h2>
+        <progress id="home-progress" max="100" value="0" aria-label="Security checklist progress"></progress>
+        <p><span id="home-progress-text">0 of 0 tasks complete</span> <a href="checklist.html">View Checklist</a></p>
+      </div>
+
+      <div class="button-row">
+        <a class="button" href="tools.html#breach-heading">Breach Checker</a>
+        <a class="button" href="tools.html#cve-heading">CVE Lookup</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data from <a href="https://haveibeenpwned.com/API/v3#PwnedPasswords">Pwned Passwords</a> and the <a href="https://nvd.nist.gov/developers">NIST NVD API</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+  </footer>
+
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="home.js"></script>
+</body>
+</html>

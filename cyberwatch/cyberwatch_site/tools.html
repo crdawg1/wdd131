@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a password against known breaches and search for software vulnerabilities with CyberWatch.">
+  <title>Tools | CyberWatch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/shield.svg" alt="" width="32" height="32">
+        <span>CyberWatch</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html" aria-current="page">Tools</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Security Tools</h1>
+
+    <section class="card" aria-labelledby="breach-heading">
+      <h2 id="breach-heading">Breach Checker</h2>
+      <form id="breach-form">
+        <label for="password">Enter a password to check</label>
+        <input id="password" name="password" type="password" autocomplete="off">
+        <button class="button" type="submit">Check Password</button>
+      </form>
+      <p id="breach-status" class="status" role="status"></p>
+      <p class="note">Your password never leaves your device. Only the first 5 characters of its hash are sent to the Pwned Passwords service.</p>
+    </section>
+
+    <section class="card" aria-labelledby="cve-heading">
+      <h2 id="cve-heading">CVE Search</h2>
+      <form id="cve-form">
+        <label for="cve-keyword">Search software (for example, Chrome or WordPress)</label>
+        <input id="cve-keyword" name="keyword" type="search" autocomplete="off">
+        <button id="cve-button" class="button" type="submit">Search</button>
+      </form>
+
+      <div class="controls">
+        <div>
+          <label for="severity-filter">Filter by severity</label>
+          <select id="severity-filter">
+            <option value="All">All</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
+        <div>
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="score-desc">Highest score first</option>
+            <option value="score-asc">Lowest score first</option>
+            <option value="id">CVE ID</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="cve-status" class="status" role="status"></p>
+      <ul id="cve-results" class="cards"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="watchlist-heading">
+      <h2 id="watchlist-heading">Saved Watchlist</h2>
+      <p id="watchlist-empty">Your watchlist is empty. Search for software and add it.</p>
+      <ul id="watchlist" class="watchlist"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data from <a href="https://haveibeenpwned.com/API/v3#PwnedPasswords">Pwned Passwords</a> and the <a href="https://nvd.nist.gov/developers">NIST NVD API</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+  </footer>
+
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="tools.js"></script>
+</body>
+</html>

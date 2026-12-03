@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track your personal security habits with the CyberWatch checklist.">
+  <title>Security Checklist | CyberWatch</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/shield.svg" alt="" width="32" height="32">
+        <span>CyberWatch</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">&#9776; Menu</button>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="checklist.html" aria-current="page">Checklist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>Security Checklist</h1>
+    <p>Check off each habit you complete. Your progress is saved on this device.</p>
+
+    <section class="card" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Overall Progress</h2>
+      <progress id="progress-bar" max="100" value="0" aria-label="Overall checklist progress"></progress>
+      <p><span id="progress-text">0 of 0 tasks complete</span></p>
+      <button id="reset-button" class="button" type="button">Reset checklist</button>
+    </section>
+
+    <div id="checklist" class="checklist-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Data from <a href="https://haveibeenpwned.com/API/v3#PwnedPasswords">Pwned Passwords</a> and the <a href="https://nvd.nist.gov/developers">NIST NVD API</a>. This product uses the NVD API but is not endorsed or certified by the NVD.</p>
+  </footer>
+
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="checklist.js"></script>
+</body>
+</html>
