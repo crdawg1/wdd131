@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About CyberWatch: Goal, Concepts, and Sources</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="images/shield.svg" alt="" width="32" height="32">
+        <span>CyberWatch</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+      <nav id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <h1>About this site</h1>
+      <p>Security advice is often written for experts. This site tries to make it understandable, so you know what a result means and what to do next.</p>
+    </section>
+
+    <nav class="card" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul class="badges">
+        <a href="#our-goal" class="button button-small">Our Mission</a>
+        <a href="#how-password-checker-works" class="button button-small">Password checker explained</a>
+        <a href="#reading-your-results" class="button button-small">Reading your results</a>
+        <a href="#cve-tool-explained" class="button button-small">CVE tool explained</a>
+        <a href="#concepts-explained" class="button button-small">Useful Concepts</a>
+        <a href="#sources" class="button button-small">Sources</a>
+      </ul>
+    </nav>
+
+    <section id="our-goal" class="card">
+      <h2>Our Mission</h2>
+      <p>This site gives everyday people free tools to check and improve their online security, along with plain-language explanations of what the results mean. Right now that means a password checker and a CVE tool for looking up known software vulnerabilities. A tool that says "your password was found 4,000 times" isn't much use if you don't know why that matters or what to do about it.</p>
+      <ul>
+        <li><strong>Free:</strong> no account, no payment.</li>
+        <li><strong>Private:</strong> the password checker never sends your full password anywhere.</li>
+        <li><strong>Plain language:</strong> technical terms are explained below, with links to the original sources so you can check them.</li>
+      </ul>
+    </section>
+
+    <section id="how-password-checker-works" class="card">
+      <h2>How the password checker works</h2>
+      <ol>
+        <li><strong>Your browser scores the strength.</strong> Length, variety, and common patterns are checked on your device. Nothing entered will be sent yet.</li>
+        <li><strong>Your browser hashes the password.</strong> This turns the password into a 40-character hash (a SHA-1 hash).</li>
+        <li><strong>Only the first 5 characters are sent.</strong> That short piece goes to the Have I Been Pwned Pwned Passwords service.</li>
+        <li><strong>The service returns possible matches.</strong> This sends back the endings of every known breached hash that starts with those 5 characters, usually several hundred.</li>
+        <li><strong>Your browser checks the rest.</strong> This looks for your remaining 35 characters in that list. The service never learns which password you were checking.</li>
+      </ol>
+
+      <details>
+        <summary>Don't take our word for it: check it yourself</summary>
+        <div class="details-body">
+          <ol>
+            <li>Right click with your mouse and press "Inspect" at the bottom to open your browser's developer tools.</li>
+            <li>Go to the <strong>Network</strong> tab at the very top. It should be with the "Elements", "Console", and "Sources" tabs.</li>
+            <li>Type a test password and run the check.</li>
+            <li>Find the request to <code>pwnedpasswords.com</code> . The end of the address is only 5 characters:
+              <p><code>https://pwnedpasswords.com</code></p>
+            </li>
+          </ol>
+        </div>
+      </details>
+
+    <section id="reading-your-results" class="card">
+      <h2>Reading your results</h2>
+      <p>If your password is found, the result shows how many times it appears in known breach data. That number counts <strong>appearances</strong>, not separate breaches: one breach can contain the same password thousands of times, and one person's password can appear in several breaches.</p>
+      <p>A match is exact. The checker compares all 40 characters of the hash, so a hit means the same password, not just one that looks similar.</p>
+      <p class="status warn">The exact number matters less than the message: <strong>if a password appears at all, stop using it.</strong> Attackers try known leaked passwords first.</p>
+
+      <h3>What this tool can't tell you</h3>
+      <ul>
+        <li>"Not found" only means the password isn't in the breaches that are publicly known. Many leaks are never made public.</li>
+        <li>A strong password is still risky if you reuse it.</li>
+        <li>It can't detect phishing, malware, or a website that stores your password badly.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <h2>Concepts explained</h2>
+
+      <details>
+        <summary>Data breach</summary>
+        <div class="details-body">
+          <p>When attackers get into a company's systems and steal user information, often including email addresses and passwords. Stolen data is frequently shared or sold online, which is how passwords end up in lists that tools like this one can check.</p>
+          <p><a href="https://haveibeenpwned.com">About Have I Been Pwned</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Hash</summary>
+        <div class="details-body">
+          <p>A scrambled line of text. The same password always gives the same hash, but you can't work backwards from the hash to the password. We can identify the password without revealing it by comparing its hash. That's how the password checker works. By comparing your password hash to the ones that it already has.</p>
+          <p><a href="https://mozilla.org">MDN: how browsers create hashes</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>SHA-1</summary>
+        <div class="details-body">
+          <p>The specific hashing method this checker uses, because the breach database stores passwords that way. SHA-1 is considered too weak for protecting secrets, but that doesn't matter here: the hash is only a lookup key, and your privacy comes from sending just a small piece of it.</p>
+          <p><a href="https://haveibeenpwned.com">Pwned Passwords API documentation</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>k-anonymity</summary>
+        <div class="details-body">
+          <p>A privacy technique where you reveal only a small part of your information, so you blend in with many other people who share it. Here, the 5 characters sent match hundreds of different hashes, so the service can't tell which one is yours.</p>
+          <p><a href="https://cloudflare.com">Cloudflare: Validating leaked passwords with k-anonymity</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>API</summary>
+        <div class="details-body">
+          <p>A way for one program to ask another for information. This site uses a free API from Have I Been Pwned to look up breached passwords instead of storing its own list.</p>
+          <p><a href="https://haveibeenpwned.com">Pwned Passwords API documentation</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Password reuse and credential stuffing</summary>
+        <div class="details-body">
+          <p>Reuse means using the same password on more than one site. Credential stuffing is when attackers take passwords leaked from one site and automatically try them on many others. If you reuse a password, one breach can open all of your accounts.</p>
+          <p><a href="https://owasp.org">OWASP: Credential stuffing</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Brute-force and dictionary attacks</summary>
+        <div class="details-body">
+          <p>A brute-force attack tries every possible combination of characters. A dictionary attack tries likely passwords first, such as common words and previously leaked passwords. Short and predictable passwords fall quickly to both.</p>
+          <p><a href="https://owasp.org">OWASP: Brute force attack</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Password strength</summary>
+        <div class="details-body">
+          <p>A rough estimate of how hard a password is to guess. Length matters most, and avoiding common words and patterns matters too. The strength score here is an estimate, not a promise.</p>
+          <p><a href="https://nist.gov">NIST SP 800-63B: Digital Identity Guidelines</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section id="cve-tool-explained" class="card">
+      <h2>CVE tool explained</h2>
+      <p>A <strong>CVE</strong> (Common Vulnerabilities and Exposures) is a publicly listed security flaw in a piece of software. Every flaw gets a unique ID, like <code>CVE-2024-12345</code>. The CVE tool on this site lets you look up these flaws and see how serious they are.</p>
+
+      <h3>How the CVE tool works</h3>
+      <ol>
+        <li><strong>You search.</strong> Enter a CVE ID or the name of software you use.</li>
+        <li><strong>The tool asks a public database.</strong> It requests matching records from the National Vulnerability Database (NVD), a free service run by NIST, a US government standards agency.</li>
+        <li><strong>You get a summary.</strong> Each result shows the CVE ID, a description of the flaw, the date it was published, and a severity score.</li>
+        <li><strong>You can keep a watchlist.</strong> Save the software you care about so you can check it for new flaws later.</li>
+      </ol>
+
+      <h3>Reading a severity score</h3>
+      <p>Most CVEs have a CVSS score from 0 to 10. A higher score means a more serious flaw.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Score</th>
+            <th>Rating</th>
+            <th>What it usually means</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0.1 to 3.9</td>
+            <td><span class="badge low">Low</span></td>
+            <td>Hard to exploit or limited damage. Fix it when convenient.</td>
+          </tr>
+          <tr>
+            <td>4.0 to 6.9</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>Real risk under certain conditions. Plan to update soon.</td>
+          </tr>
+          <tr>
+            <td>7.0 to 8.9</td>
+            <td><span class="badge high">High</span></td>
+            <td>Serious. Update as soon as a patch is available.</td>
+          </tr>
+          <tr>
+            <td>9.0 to 10.0</td>
+            <td><span class="badge critical">Critical</span></td>
+            <td>Easy to exploit with severe damage. Update right away.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>What a CVE result doesn't tell you</h3>
+      <ul>
+        <li>The score rates how severe the flaw is in general, not how much danger you are in. A critical flaw in software you don't use doesn't affect you.</li>
+        <li>Check whether the flaw affects the version you have. A CVE often applies only to certain versions.</li>
+        <li>Newly found flaws can take time to get a score or a patch, so a missing score doesn't mean a flaw is harmless.</li>
+        <li>This tool looks up public records. It doesn't scan your devices.</li>
+      </ul>
+
+      <h3>What to do about a CVE</h3>
+      <ul>
+        <li>Update the affected software to the latest version. A <strong>patch</strong> that fixes the flaw is usually included.</li>
+        <li>Check whether the CVE is on CISA's Known Exploited Vulnerabilities list. Those flaws are being used in real attacks, so fix them first.</li>
+        <li>If no patch exists yet, read the vendor's advice. It often includes a temporary workaround.</li>
+      </ul>
+    </section>
+
+    <hr>
+
+     <h2>Concepts explained</h2>
+
+     <details>
+        <summary>CVE (Common Vulnerabilities and Exposures)</summary>
+        <div class="details-body">
+          <p>A public catalog of known security flaws in software and hardware. Each entry has its own ID, a short description, and links to more information.</p>
+          <p><a href="https://cve.org">CVE Program</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>CVE ID</summary>
+        <div class="details-body">
+          <p>The unique name of one flaw, written as CVE, a year, and a number, like CVE-2024-12345. The year is when the ID was assigned, not necessarily when the flaw was found or fixed.</p>
+          <p><a href="https://cve.org">CVE Program</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Vulnerability</summary>
+        <div class="details-body">
+          <p>A weakness in software, hardware, or a setting that an attacker could misuse to break in, steal data, or cause damage. Having one doesn't mean you've been attacked.</p>
+          <p><a href="https://nist.gov">NIST Computer Security Resource Center glossary</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Exploit</summary>
+        <div class="details-body">
+          <p>A method or piece of code that takes advantage of a vulnerability. A flaw is the open window, and an exploit is the way someone climbs through it.</p>
+          <p><a href="https://nist.gov">NIST Computer Security Resource Center glossary</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Patch</summary>
+        <div class="details-body">
+          <p>A software update that fixes a vulnerability. Installing updates is the single most effective response to most CVEs.</p>
+          <p><a href="https://cisa.gov">CISA: Update your software</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Zero-day</summary>
+        <div class="details-body">
+          <p>A flaw that attackers are using, or could use, before the software maker has released a fix. Defenders have had "zero days" to prepare.</p>
+          <p><a href="https://nist.gov">NIST Computer Security Resource Center glossary</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>CVSS score</summary>
+        <div class="details-body">
+          <p>The Common Vulnerability Scoring System rates how severe a flaw is on a scale of 0 to 10, based on things like how easy it is to exploit and how much damage it can do. It measures the flaw in general, not your personal risk.</p>
+          <p><a href="https://first.org">FIRST: CVSS</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>NVD (National Vulnerability Database)</summary>
+        <div class="details-body">
+          <p>A free US government database, run by NIST, that adds severity scores and details to CVE entries. The CVE tool gets its data from here.</p>
+          <p><a href="https://nist.gov">National Vulnerability Database</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Known Exploited Vulnerability (KEV)</summary>
+        <div class="details-body">
+          <p>A flaw that CISA has confirmed is being used in real attacks. KEV entries are the ones to fix first, whatever their score.</p>
+          <p><a href="https://cisa.gov">CISA: Known Exploited Vulnerabilities Catalog</a></p>
+        </div>
+      </details>
+
+
+    <section id="concepts-explained" class="card">
+      <h2>Misc Concepts explained</h2>
+      <p>These are the terms you'll run into on this site, in everyday language.</p>
+
+      <details>
+        <summary>Passphrase</summary>
+        <div class="details-body">
+          <p>A password made of several random words, like "orbit lamp canyon fridge." It's easier to remember than a jumble of symbols and is usually stronger because it's longer.</p>
+          <p><a href="https://ncsc.gov.uk">UK NCSC: Three random words</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Password manager</summary>
+        <div class="details-body">
+          <p>An app that creates and remembers a different strong password for every account, so you only have to remember one master password.</p>
+          <p><a href="https://cisa.gov">CISA: Use a password manager</a> · <a href="https://bitwarden.com">Bitwarden (a free option)</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Multi-factor authentication (MFA)</summary>
+        <div class="details-body">
+          <p>Signing in with something more than your password, such as a code from an app or a security key. Even if your password leaks, an attacker still can't get in without the second factor.</p>
+          <p><a href="https://cisa.gov">CISA: Turn on MFA</a></p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Watchlist</summary>
+        <div class="details-body">
+          <p>A saved list of the software you want to keep an eye on, so you can check it for new CVEs without searching from scratch each time.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="sources" class="card">
+      <h2>Sources</h2>
+      <p>Everything above is based on these sources. They're worth reading yourself.</p>
+
+      <h3>Breach data and how the lookup works</h3>
+      <ul>
+        <li><a href="https://haveibeenpwned.com">Have I Been Pwned: Pwned Passwords</a></li>
+        <li><a href="https://haveibeenpwned.com">Pwned Passwords API documentation</a></li>
+        <li><a href="https://haveibeenpwned.com">About Have I Been Pwned</a></li>
+        <li><a href="https://cloudflare.com">Cloudflare: Validating leaked passwords with k-anonymity</a></li>
+        <li><a href="https://mozilla.org">MDN: SubtleCrypto.digest()</a></li>
+      </ul>
+
+      <h3>Password guidance and standards</h3>
+      <ul>
+        <li><a href="https://nist.gov">NIST SP 800-63B: Digital Identity Guidelines</a></li>
+        <li><a href="https://owasp.org">OWASP Authentication Cheat Sheet</a></li>
+        <li><a href="https://owasp.org">OWASP Password Storage Cheat Sheet</a></li>
+        <li><a href="https://ncsc.gov.uk">UK NCSC: Three random words</a></li>
+      </ul>
+
+      <h3>Attacks and everyday protection</h3>
+      <ul>
+        <li><a href="https://owasp.org">OWASP: Credential stuffing</a></li>
+        <li><a href="https://owasp.org">OWASP: Brute force attack</a></li>
+        <li><a href="https://cisa.gov">CISA: Use strong passwords</a></li>
+        <li><a href="https://cisa.gov">CISA: Use a password manager</a></li>
+        <li><a href="https://cisa.gov">CISA: Turn on MFA</a></li>
+        <li><a href="https://bitwarden.com">Bitwarden</a></li>
+      </ul>
+
+      <h3>Vulnerabilities and CVEs</h3>
+      <ul>
+        <li><a href="https://cve.org">CVE Program</a></li>
+        <li><a href="https://nist.gov">National Vulnerability Database (NVD)</a></li>
+        <li><a href="https://nist.gov">NVD CVE API documentation</a></li>
+        <li><a href="https://first.org">FIRST: Common Vulnerability Scoring System (CVSS)</a></li>
+        <li><a href="https://cisa.gov">CISA: Known Exploited Vulnerabilities Catalog</a></li>
+        <li><a href="https://cisa.gov">CISA: Update your software</a></li>
+        <li><a href="https://nist.gov">NIST Computer Security Resource Center glossary</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>This site is for education and awareness. It does not replace a password manager or multi-factor authentication.</p>
+  </footer>
+</body>
+</html>

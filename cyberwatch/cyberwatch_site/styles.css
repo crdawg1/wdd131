@@ -26,6 +26,8 @@ a { color: var(--primary); }
 h1, h2, h3 { line-height: 1.2; }
 h1 { font-size: 1.75rem; }
 h2 { font-size: 1.3rem; margin-top: 0; }
+p { font-size: 1.25rem; }
+li { font-size: 1.15rem; }
 
 main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
 
@@ -127,7 +129,7 @@ progress { width: 100%; height: 1.25rem; accent-color: var(--accent1); }
 .status { min-height: 1.5rem; font-weight: bold; }
 .status.good { color: #0b6b3a; }
 .status.bad { color: #b3202c; }
-.status.warn { color: #7a4b00; }
+.status.warn { color: red; }
 .note { font-size: 0.9rem; }
 
 /* ---------- Landing page ---------- */
@@ -143,8 +145,158 @@ progress { width: 100%; height: 1.25rem; accent-color: var(--accent1); }
 .task-list label { display: flex; align-items: center; gap: 0.6rem; font-weight: normal; margin: 0; }
 .task-list input { width: 1.25rem; height: 1.25rem; }
 
-/* ---------- Tools page ---------- */
-.controls { display: grid; gap: 0.5rem; margin-top: 1.25rem; }
+/* ---------- Tools page ---------- 
+  **Password Generator**
+  I did this part myself for the project*/
+
+.card[aria-labelledby="password-generator"] { 
+  max-width: 100%; 
+  margin: 0 auto 1rem; 
+  border-top: var(--accent1)
+}
+.generator-controls {
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.25rem; 
+}
+#generated-password { 
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  position: relative;
+  order: -1; 
+  background: var(--primary); 
+  border-radius: 6px; 
+  padding: .75rem; 
+}
+#generated-password label { 
+  position:absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip:rect(0,0,0,0);
+}
+#generator-form { 
+  display: grid; 
+  grid-template-columns: 1fr auto; 
+  gap: 1rem; 
+  background: var(--page-bg);
+  padding: 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--secondary);
+}
+#generator-form input[type="checkbox"] { 
+  appearance: none;
+  -webkit-appearance: none;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--secondary);
+  position: relative;
+  cursor: pointer;
+  justify-self: end;
+  transition: background-color .25s ease; 
+}
+#generator-form input[type="checkbox"]::after {
+  content:"";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width:18px;
+  height:18px;
+  border-radius: 50%;
+  background: var(--white);
+  transition: transform .25s ease;
+}
+#generator-form input[type="checkbox"]:checked {
+  background-color: var(--accent1);
+}
+#generator-form input[type="checkbox"]:checked::after {
+  transform: translateX(22px);
+}
+#generator-form label { 
+  margin-bottom: 0; 
+  align-items:center; 
+  cursor: pointer;
+}
+#generator-form #length, #number-count { 
+  width: 70px;
+  justify-self: end;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--primary);
+  text-align: center;
+  font-weight: bold;
+  padding: 0.4rem;
+}
+#number-count, label[for="number-count"] {
+  transition: opacity .2s ease
+  background-color .2s ease;
+}
+#numbers:not(:checked) ~ label[for="number-count"], #numbers:not(:checked) ~ #number-count {
+  opacity: .4;
+  pointer-events: none;
+}
+#number-count:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  background: var(--page-bg);
+  border-color: var(--secondary);
+}
+#numbers:not(:checked) ~ label[for="number-count"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#password-output {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.05rem;
+}
+#copy-status {
+  position: absolute;
+  top: -25px;
+  right: 12px;
+  background: var(--white);
+  color: var(--primary);
+  padding: .2rem .65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 10px rgba(11, 37, 69, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  transform: .25s ease;
+}
+#copy-status.show{
+  opacity: 1;
+  transform: translateY(-4px);
+}
+#copy-button,#copy-status {
+  border: var(--accent1);
+}
+.generate-password-button {
+  display: inline-block;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  color: var(--primary);
+  background: var(--accent1);
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  grid-column: 1/-1
+}
+
+
+/* --------- My lines of code stop here -------------- */
 
 .cards {
   list-style: none;
@@ -197,6 +349,46 @@ dl { margin: 0.5rem 0 0; }
 dt { font-weight: bold; }
 dd { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
 
+/* ---------- About page ----------
+I wrote this myself too for the project, mostly */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px; /* Vertical gap between rows */
+  font-family: system-ui, sans-serif;
+}
+
+table th {
+  text-align: left;
+  padding: 0 18px;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+table tbody tr {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+table tbody tr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+table td {
+  padding: 16px 18px;
+}
+
+/* Round the left and right ends of each row */
+table td:first-child { border-radius: 8px 0 0 8px; }
+table td:last-child { border-radius: 0 8px 8px 0; }
+tr:nth-child(even) {background-color: #f2f2f2;}
+
+summary { font-weight: bold; margin: 1rem; font-size: 1.1rem; }
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--primary);
@@ -217,4 +409,5 @@ dd { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
   .button-row { grid-template-columns: 1fr 1fr; }
   .checklist-grid { grid-template-columns: 1fr 1fr; }
   .controls { grid-template-columns: 1fr 1fr; gap: 1rem; }
+
 }

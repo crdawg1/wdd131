@@ -22,6 +22,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="tools.html" aria-current="page">Tools</a></li>
           <li><a href="checklist.html">Checklist</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
         </ul>
       </nav>
     </div>
@@ -29,6 +30,8 @@
 
   <main id="main">
     <h1>Security Tools</h1>
+
+    <!-- Breach Checker -->
 
     <section class="card" aria-labelledby="breach-heading">
       <h2 id="breach-heading">Breach Checker</h2>
@@ -40,6 +43,45 @@
       <p id="breach-status" class="status" role="status"></p>
       <p class="note">Your password never leaves your device. Only the first 5 characters of its hash are sent to the Pwned Passwords service.</p>
     </section>
+
+    <!-- Password Generator 
+     The password generator section is what I did myself for the project-->
+
+    <section class="card" aria-labelledby="password-generator">
+      <h2 id="password-generator">Strong Password Generator</h2>
+      <p class="note"><strong> Use this tool to generate a strong password. You can choose the length and whether to include symbols and numbers.</strong></p>
+      <section id="generated-password">
+          <label for="password-output">Generated password</label>
+          <input id="password-output" type="text" readonly>
+          <button id="copy-button" class="button" type="button">Copy</button>
+          <p id="copy-status" class="status" role="status"></p>
+      </section>
+      <section class="generator-controls">
+        <form id="generator-form">
+          <div>
+            <label for="length">Password length</label>
+            <input id="length" name="length" type="number" min="12" max="64" value="16">
+          </div>
+          <div>
+            <label for="symbols">Include symbols</label>
+            <input id="symbols" name="symbols" type="checkbox">
+          </div>
+          <div>
+            <label for="numbers">Include numbers</label>
+            <input id="numbers" name="numbers" type="checkbox">
+          </div>
+          <div>
+            <label for="number-count">How many numbers</label>
+            <input id="number-count" name="number count" type="number" min="1" max="5" value="1" disabled>
+          </div>
+        
+          <button class="generate-password-button" type="submit">Generate Password</button>
+        </form>
+      </section>
+
+    </section>
+
+    <!-- CVE Search -->
 
     <section class="card" aria-labelledby="cve-heading">
       <h2 id="cve-heading">CVE Search</h2>
@@ -88,5 +130,6 @@
 
   <script type="module" src="nav.js"></script>
   <script type="module" src="tools.js"></script>
+  <script type="module" src="Password_generator.js"></script>
 </body>
 </html>
